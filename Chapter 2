@@ -1,0 +1,78 @@
+module Main where
+
+-- HC2T2 - Function Signatures and Implementations
+add :: Int -> Int -> Int
+add x y = x + y
+
+isEven :: Int -> Bool
+isEven n = n `mod` 2 == 0
+
+concatStrings :: String -> String -> String
+concatStrings s1 s2 = s1 ++ s2
+
+-- HC2T3 - Immutable Variables
+myAge :: Int
+myAge = 21
+
+piValue :: Double
+piValue = 3.14159
+
+greeting :: String
+greeting = "Hello, Haskell!"
+
+isHaskellFun :: Bool
+isHaskellFun = True
+
+-- HC2T5 - Functions
+circleArea :: Float -> Float
+circleArea r = pi * r ^ 2
+
+maxOfThree :: Int -> Int -> Int -> Int
+maxOfThree a b c = max a (max b c)
+
+-- HC2T6 - Int vs Integer
+smallNumber :: Int
+smallNumber = 262
+
+bigNumber :: Integer
+bigNumber = 2127
+
+main :: IO ()
+main = do
+    putStrLn "===== HC2T1: Checking Types (expected types only) ====="
+    putStrLn "42              :: Int (or Num a => a)"
+    putStrLn "3.14            :: Double (Fractional a => a)"
+    putStrLn "\"Haskell\"     :: String"
+    putStrLn "'Z'             :: Char"
+    putStrLn "True && False   :: Bool"
+
+    putStrLn "\n===== HC2T2: Function Signatures ====="
+    print (add 5 7)
+    print (isEven 10)
+    print (isEven 7)
+    print (concatStrings "Hello " "World")
+
+    putStrLn "\n===== HC2T3: Immutable Variables ====="
+    print myAge
+    print piValue
+    putStrLn greeting
+    print isHaskellFun
+
+    putStrLn "\n===== HC2T4: Infix and Prefix ====="
+    -- Infix → Prefix
+    print ((+) 5 3)
+    print ((*) 10 4)
+    print ((&&) True False)
+    -- Prefix → Infix
+    print (7 + 2)
+    print (6 * 5)
+    print (True && False)
+
+    putStrLn "\n===== HC2T5: Defining Functions ====="
+    print (circleArea 5)
+    print (maxOfThree 3 7 5)
+    print (maxOfThree 10 2 8)
+
+    putStrLn "\n===== HC2T6: Int vs Integer ====="
+    print smallNumber
+    print bigNumber
